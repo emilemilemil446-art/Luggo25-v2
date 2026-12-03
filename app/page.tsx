@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { TwitchStatus } from "@/components/TwitchStatus";
-
 /* ------------------------------------------------------------------ */
 /*  Hero                                                               */
 /* ------------------------------------------------------------------ */
@@ -11,7 +10,6 @@ function HeroSection() {
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_60%_at_50%_-20%,rgba(197,164,109,0.15),transparent)]" />
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_80%_80%,rgba(197,164,109,0.06),transparent)]" />
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_60%,rgba(197,164,109,0.04),transparent)]" />
-
       <div className="relative mx-auto max-w-7xl px-4 pb-24 pt-20 lg:px-8 lg:pb-32 lg:pt-28">
         <div className="mx-auto max-w-3xl text-center">
           {/* Wordmark */}
@@ -20,15 +18,12 @@ function HeroSection() {
               LUGGO25
             </span>
           </h1>
-
           {/* Tagline */}
           <p className="mt-4 text-lg font-medium tracking-wide text-text-secondary sm:text-xl lg:text-2xl">
             Premium Casino Entertainment &amp; Live Streaming
           </p>
-
           {/* Twitch Live Status */}
           <TwitchStatus />
-
           {/* CTA Buttons */}
           <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
             <Link
@@ -49,7 +44,6 @@ function HeroSection() {
     </section>
   );
 }
-
 /* ------------------------------------------------------------------ */
 /*  Featured Casino Offers                                             */
 /* ------------------------------------------------------------------ */
@@ -83,7 +77,6 @@ const placeholderOffers = [
     rating: 4.6,
   },
 ];
-
 function FeaturedOffersSection() {
   return (
     <section className="bg-bg-secondary py-(--spacing-section-mobile) lg:py-(--spacing-section)">
@@ -104,7 +97,6 @@ function FeaturedOffersSection() {
             View all &rarr;
           </Link>
         </div>
-
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {placeholderOffers.map((offer) => (
             <div
@@ -117,15 +109,12 @@ function FeaturedOffersSection() {
                   {offer.casino.charAt(0)}
                 </span>
               </div>
-
               {/* Tag */}
               <span className="mb-3 inline-block rounded-(--radius-badge) bg-gold-muted px-2.5 py-0.5 text-xs font-semibold text-gold">
                 {offer.tag}
               </span>
-
               <h3 className="text-lg font-bold">{offer.casino}</h3>
               <p className="mt-1 text-sm text-gold">{offer.bonus}</p>
-
               {/* Rating */}
               <div className="mt-4 flex items-center gap-1.5">
                 <div className="flex">
@@ -148,7 +137,6 @@ function FeaturedOffersSection() {
                   {offer.rating}
                 </span>
               </div>
-
               <Link
                 href="/casino-offers"
                 className="mt-6 block w-full rounded-(--radius-button) border border-border-gold py-2.5 text-center text-sm font-semibold text-gold transition-all group-hover:bg-gold group-hover:text-bg-primary"
@@ -158,7 +146,6 @@ function FeaturedOffersSection() {
             </div>
           ))}
         </div>
-
         <div className="mt-6 text-center sm:hidden">
           <Link
             href="/casino-offers"
@@ -171,7 +158,6 @@ function FeaturedOffersSection() {
     </section>
   );
 }
-
 /* ------------------------------------------------------------------ */
 /*  Leaderboard Preview                                                */
 /* ------------------------------------------------------------------ */
@@ -182,7 +168,6 @@ const leaderboardData = [
   { rank: 4, user: "SlotMaster", wagered: "$723,450", profit: "+$34,560" },
   { rank: 5, user: "BigWinBob", wagered: "$654,320", profit: "+$28,900" },
 ];
-
 function LeaderboardSection() {
   return (
     <section className="py-(--spacing-section-mobile) lg:py-(--spacing-section)">
@@ -195,7 +180,6 @@ function LeaderboardSection() {
             Top performers this week
           </p>
         </div>
-
         <div className="mx-auto max-w-2xl overflow-hidden rounded-(--radius-card) border border-border-subtle card-glow">
           <div className="grid grid-cols-[3rem_1fr_1fr_1fr] gap-4 border-b border-border-subtle bg-bg-card px-6 py-3 text-xs font-semibold uppercase tracking-wider text-text-muted">
             <span>#</span>
@@ -203,7 +187,6 @@ function LeaderboardSection() {
             <span className="text-right">Wagered</span>
             <span className="text-right">Profit</span>
           </div>
-
           {leaderboardData.map((entry) => (
             <div
               key={entry.rank}
@@ -236,7 +219,6 @@ function LeaderboardSection() {
     </section>
   );
 }
-
 /* ------------------------------------------------------------------ */
 /*  Latest Clips                                                       */
 /* ------------------------------------------------------------------ */
@@ -245,7 +227,6 @@ const placeholderClips = [
   { id: 2, title: "Max Win on Gates of Olympus", views: "8.9K", duration: "0:45" },
   { id: 3, title: "Crazy Session on Sugar Rush", views: "6.2K", duration: "1:12" },
 ];
-
 function LatestClipsSection() {
   return (
     <section className="bg-bg-secondary py-(--spacing-section-mobile) lg:py-(--spacing-section)">
@@ -266,7 +247,6 @@ function LatestClipsSection() {
             All clips &rarr;
           </Link>
         </div>
-
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {placeholderClips.map((clip) => (
             <div
@@ -287,7 +267,6 @@ function LatestClipsSection() {
                   {clip.duration}
                 </span>
               </div>
-
               <div className="p-4">
                 <h3 className="font-medium leading-snug">{clip.title}</h3>
                 <p className="mt-2 text-xs text-text-muted">
@@ -297,7 +276,6 @@ function LatestClipsSection() {
             </div>
           ))}
         </div>
-
         <div className="mt-6 text-center sm:hidden">
           <Link href="/clips" className="text-sm font-medium text-gold">
             All clips &rarr;
@@ -307,7 +285,6 @@ function LatestClipsSection() {
     </section>
   );
 }
-
 /* ------------------------------------------------------------------ */
 /*  Community Feed                                                     */
 /* ------------------------------------------------------------------ */
@@ -326,7 +303,6 @@ function CommunitySection() {
               slots, and stay ahead of the game. Our community is where the real
               edge lives.
             </p>
-
             <div className="mt-8 grid grid-cols-2 gap-4">
               {[
                 { icon: "💬", label: "Active Discussions" },
@@ -343,7 +319,6 @@ function CommunitySection() {
                 </div>
               ))}
             </div>
-
             <Link
               href="/community"
               className="mt-8 inline-block rounded-(--radius-button) border border-border-gold px-6 py-3 text-sm font-semibold text-gold transition-all hover:bg-gold hover:text-bg-primary"
@@ -351,7 +326,6 @@ function CommunitySection() {
               Enter Community
             </Link>
           </div>
-
           {/* Recent activity feed */}
           <div className="rounded-(--radius-card) border border-border-subtle bg-bg-card p-8 card-glow lg:p-10">
             <h3 className="mb-6 text-lg font-bold">Recent Activity</h3>
@@ -413,7 +387,6 @@ function CommunitySection() {
     </section>
   );
 }
-
 /* ------------------------------------------------------------------ */
 /*  News Section                                                       */
 /* ------------------------------------------------------------------ */
@@ -443,7 +416,6 @@ const placeholderNews = [
     category: "Community",
   },
 ];
-
 function NewsSection() {
   return (
     <section className="bg-bg-secondary py-(--spacing-section-mobile) lg:py-(--spacing-section)">
@@ -464,7 +436,6 @@ function NewsSection() {
             All news &rarr;
           </Link>
         </div>
-
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {placeholderNews.map((article) => (
             <article
@@ -473,7 +444,6 @@ function NewsSection() {
             >
               {/* Image placeholder */}
               <div className="aspect-[16/9] bg-bg-secondary" />
-
               <div className="flex flex-1 flex-col p-6">
                 <div className="mb-3 flex items-center gap-3">
                   <span className="rounded-(--radius-badge) bg-gold-muted px-2.5 py-0.5 text-xs font-semibold text-gold">
@@ -499,7 +469,6 @@ function NewsSection() {
             </article>
           ))}
         </div>
-
         <div className="mt-6 text-center sm:hidden">
           <Link href="/news" className="text-sm font-medium text-gold">
             All news &rarr;
@@ -509,7 +478,6 @@ function NewsSection() {
     </section>
   );
 }
-
 /* ------------------------------------------------------------------ */
 /*  CTA Banner                                                         */
 /* ------------------------------------------------------------------ */
@@ -520,7 +488,6 @@ function CTASection() {
         <div className="relative overflow-hidden rounded-2xl border border-border-gold bg-bg-card p-10 text-center lg:p-16">
           {/* Decorative gradient */}
           <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(197,164,109,0.08),transparent)]" />
-
           <div className="relative">
             <h2 className="font-serif text-3xl font-bold sm:text-4xl">
               Ready to <span className="gold-text">Level Up</span>?
@@ -543,7 +510,6 @@ function CTASection() {
     </section>
   );
 }
-
 /* ------------------------------------------------------------------ */
 /*  Page                                                               */
 /* ------------------------------------------------------------------ */
@@ -560,4 +526,3 @@ export default function HomePage() {
     </>
   );
 }
-
