@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <rect width="1200" height="630" fill="#090A0C"/>
+  <rect x="0" y="0" width="1200" height="630" fill="url(#grad)" opacity="0.5"/>
+  <defs>
+    <radialGradient id="grad" cx="50%" cy="30%" r="60%">
+      <stop offset="0%" stop-color="#C5A46D" stop-opacity="0.15"/>
+      <stop offset="100%" stop-color="#090A0C" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <text x="600" y="290" text-anchor="middle" font-family="Georgia, serif" font-size="72" font-weight="bold" fill="#C5A46D" letter-spacing="12">LUGGO25</text>
+  <text x="600" y="360" text-anchor="middle" font-family="system-ui, sans-serif" font-size="24" fill="#B5B1A9">Premium Casino &amp; Entertainment</text>
+  <line x1="480" y1="310" x2="720" y2="310" stroke="#C5A46D" stroke-width="1" opacity="0.4"/>
+</svg>
