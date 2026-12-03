@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { TwitchStatus } from "@/components/TwitchStatus";
 
 /* ------------------------------------------------------------------ */
 /*  Hero                                                               */
@@ -7,60 +8,41 @@ function HeroSection() {
   return (
     <section className="relative overflow-hidden">
       {/* Background gradient layers */}
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_60%_at_50%_-20%,rgba(197,164,109,0.12),transparent)]" />
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_60%_at_50%_-20%,rgba(197,164,109,0.15),transparent)]" />
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_80%_80%,rgba(197,164,109,0.06),transparent)]" />
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_60%,rgba(197,164,109,0.04),transparent)]" />
 
       <div className="relative mx-auto max-w-7xl px-4 pb-24 pt-20 lg:px-8 lg:pb-32 lg:pt-28">
         <div className="mx-auto max-w-3xl text-center">
-          {/* Badge */}
-          <div className="mb-8 inline-flex items-center gap-2 rounded-(--radius-badge) border border-border-gold bg-gold-muted px-4 py-1.5">
-            <span className="h-1.5 w-1.5 rounded-full bg-gold animate-pulse" />
-            <span className="text-xs font-semibold uppercase tracking-wider text-gold">
-              The Premier Casino Platform
+          {/* Wordmark */}
+          <h1 className="font-display text-5xl font-bold tracking-tight sm:text-7xl lg:text-8xl">
+            <span className="bg-gradient-to-r from-gold via-gold-light to-gold bg-clip-text text-transparent">
+              LUGGO25
             </span>
-          </div>
-
-          <h1 className="font-serif text-4xl font-bold leading-tight tracking-tight sm:text-5xl lg:text-7xl">
-            Your Edge in{" "}
-            <span className="gold-text">Online Casino</span>
           </h1>
 
-          <p className="mt-6 text-lg leading-relaxed text-text-secondary sm:text-xl">
-            Exclusive offers, expert reviews, live stream clips, and a thriving
-            community of players who take the game seriously.
+          {/* Tagline */}
+          <p className="mt-4 text-lg font-medium tracking-wide text-text-secondary sm:text-xl lg:text-2xl">
+            Premium Casino Entertainment &amp; Live Streaming
           </p>
 
+          {/* Twitch Live Status */}
+          <TwitchStatus />
+
+          {/* CTA Buttons */}
           <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
             <Link
               href="/casino-offers"
-              className="gold-gradient rounded-(--radius-button) px-8 py-3.5 text-sm font-bold uppercase tracking-wider text-bg-primary transition-transform hover:scale-[1.02] active:scale-[0.98]"
+              className="inline-flex items-center justify-center rounded-lg bg-gradient-to-r from-gold-dark via-gold to-gold-dark px-8 py-3.5 text-sm font-bold uppercase tracking-wider text-bg-primary transition-all hover:scale-[1.02] hover:shadow-[0_0_24px_rgba(197,164,109,0.3)] active:scale-[0.98]"
             >
-              Explore Offers
+              Explore Casino Offers
             </Link>
             <Link
-              href="/community"
-              className="rounded-(--radius-button) border border-border-gold px-8 py-3.5 text-sm font-bold uppercase tracking-wider text-gold transition-colors hover:bg-gold-muted"
+              href="/clips"
+              className="inline-flex items-center justify-center rounded-lg border border-border-gold px-8 py-3.5 text-sm font-bold uppercase tracking-wider text-gold transition-all hover:bg-gold/10 hover:border-gold active:scale-[0.98]"
             >
-              Join Community
+              Watch Clips
             </Link>
-          </div>
-
-          {/* Stats row */}
-          <div className="mt-16 grid grid-cols-3 gap-8 border-t border-border-subtle pt-8">
-            {[
-              { value: "50+", label: "Casino Reviews" },
-              { value: "1,000+", label: "Active Members" },
-              { value: "500+", label: "Stream Clips" },
-            ].map((stat) => (
-              <div key={stat.label}>
-                <p className="text-2xl font-bold text-gold sm:text-3xl">
-                  {stat.value}
-                </p>
-                <p className="mt-1 text-xs text-text-muted sm:text-sm">
-                  {stat.label}
-                </p>
-              </div>
-            ))}
           </div>
         </div>
       </div>
