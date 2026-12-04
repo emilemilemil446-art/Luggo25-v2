@@ -1,5 +1,30 @@
-import { getHomepageCampaigns } from "@/data/campaigns";
+import { getCelsiusCampaign, computeStatus, STAKEPRIX_DEFAULT } from "@/data/campaigns";
+import type { Campaign } from "@/data/campaigns";
 import { CampaignCard } from "@/components/CampaignCard";
+import fs from "fs";
+import path from "path";
+
+function getHomepageCampaigns(): Campaign[] {
+  const celsius = getCelsiusCampaign();
+
+  let manual: Campaign[];
+  try {
+    const raw = fs.readFileSync(
+      path.join(process.cwd(), "data", "manual-campaigns.json"),
+      "utf-8"
+    );
+    const parsed = JSON.parse(raw) as Omit<Campaign, "source">[];
+    manual = parsed.map((c) => ({ ...c, source: "manual" as const }));
+  } catch {
+    manual = [{ ...STAKEPRIX_DEFAULT, source: "manual" }];
+  }
+
+  return [celsius, ...manual]
+    .sort((a, b) => a.sort_order - b.sort_order)
+    .map((c) => ({ ...c, status: computeStatus(c) }))
+    .filter((c) => c.visible_on_home)
+    .slice(0, 6);
+}
 
 export function FeaturedCampaigns() {
   const campaigns = getHomepageCampaigns();

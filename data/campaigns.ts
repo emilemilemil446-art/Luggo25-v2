@@ -1,5 +1,5 @@
 /* ------------------------------------------------------------------ */
-/*  Campaign Types & Data                                              */
+/*  Campaign Types & Data — shared types (safe for client + server)    */
 /* ------------------------------------------------------------------ */
 
 export type CampaignType =
@@ -13,6 +13,8 @@ export type CampaignType =
 export type CampaignStatus = "live" | "upcoming" | "ended";
 
 export type CardTier = "featured" | "standard" | "compact";
+
+export type CampaignSource = "api" | "manual";
 
 export interface Campaign {
   id: string;
@@ -29,6 +31,7 @@ export interface Campaign {
   visible_on_home: boolean;
   sort_order: number;
   metadata: Record<string, unknown>;
+  source: CampaignSource;
 }
 
 /* ------------------------------------------------------------------ */
@@ -46,28 +49,13 @@ export function computeStatus(campaign: Campaign): CampaignStatus {
   return "live";
 }
 
-/** Return homepage campaigns: visible, sorted, max 6. */
-export function getHomepageCampaigns(): Campaign[] {
-  return campaigns
-    .filter((c) => c.visible_on_home)
-    .sort((a, b) => a.sort_order - b.sort_order)
-    .slice(0, 6)
-    .map((c) => ({ ...c, status: computeStatus(c) }));
-}
-
-/** Return all campaigns with computed status. */
-export function getAllCampaigns(): Campaign[] {
-  return campaigns
-    .sort((a, b) => a.sort_order - b.sort_order)
-    .map((c) => ({ ...c, status: computeStatus(c) }));
-}
-
 /* ------------------------------------------------------------------ */
-/*  Seed Data — REAL campaigns only                                    */
+/*  Celsius Campaign — auto-fetched (API source)                       */
+/*  Read-only. Future: proxied from legacy luggo25.com wager race API. */
 /* ------------------------------------------------------------------ */
 
-export const campaigns: Campaign[] = [
-  {
+export function getCelsiusCampaign(): Campaign {
+  return {
     id: "celsius-wager-race-dec-2026",
     type: "wager_race",
     tier: "featured",
@@ -86,27 +74,30 @@ export const campaigns: Campaign[] = [
       prize_pool: "Leaderboard rewards",
       game_types: ["slots", "live_casino"],
     },
+    source: "api",
+  };
+}
+
+/* ------------------------------------------------------------------ */
+/*  StakePrix seed data (default if no manual-campaigns.json exists)   */
+/* ------------------------------------------------------------------ */
+
+export const STAKEPRIX_DEFAULT: Omit<Campaign, "source"> = {
+  id: "stakeprix-wager-race-dec-2026",
+  type: "wager_race",
+  tier: "featured",
+  name: "StakePrix Wager Race",
+  description:
+    "December Wager Race on StakePrix — climb the leaderboard and win exclusive prizes. Updated manually via admin.",
+  status: "live",
+  start_date: "2026-12-01T00:00:00Z",
+  end_date: "2026-12-31T23:59:59Z",
+  cta_text: "Join StakePrix",
+  cta_url: "https://stakeprix.com/?ref=luggo25",
+  visible_on_home: true,
+  sort_order: 2,
+  metadata: {
+    platform: "StakePrix",
+    prize_pool: "Monthly prizes",
   },
-  {
-    id: "stakeprix-wager-race-dec-2026",
-    type: "wager_race",
-    tier: "featured",
-    name: "StakePrix Wager Race",
-    description:
-      "Race against other players on StakePrix this December. The more you wager, the higher you climb. Top positions take home the biggest rewards.",
-    status: "live",
-    start_date: "2026-12-01T00:00:00Z",
-    end_date: "2026-12-31T23:59:59Z",
-    cta_text: "Enter the Race",
-    cta_url: "https://stakeprix.com/?ref=luggo25",
-    visible_on_home: true,
-    sort_order: 2,
-    metadata: {
-      platform: "StakePrix",
-      prize_pool: "Leaderboard rewards",
-      game_types: ["slots", "live_casino", "sports"],
-    },
-  },
-  // December High Roller and Giveaway slots intentionally left out —
-  // no real data exists yet. Add here when campaigns are confirmed.
-];
+};

@@ -160,67 +160,6 @@ function FeaturedOffersSection() {
   );
 }
 /* ------------------------------------------------------------------ */
-/*  Leaderboard Preview                                                */
-/* ------------------------------------------------------------------ */
-const leaderboardData = [
-  { rank: 1, user: "xGambler", wagered: "$1,245,890", profit: "+$89,230" },
-  { rank: 2, user: "LuckyAce", wagered: "$987,340", profit: "+$67,120" },
-  { rank: 3, user: "CryptoKing", wagered: "$856,210", profit: "+$45,890" },
-  { rank: 4, user: "SlotMaster", wagered: "$723,450", profit: "+$34,560" },
-  { rank: 5, user: "BigWinBob", wagered: "$654,320", profit: "+$28,900" },
-];
-function LeaderboardSection() {
-  return (
-    <section className="py-(--spacing-section-mobile) lg:py-(--spacing-section)">
-      <div className="mx-auto max-w-7xl px-4 lg:px-8">
-        <div className="mb-10 text-center">
-          <h2 className="font-serif text-2xl font-bold sm:text-3xl">
-            Weekly <span className="text-gold">Leaderboard</span>
-          </h2>
-          <p className="mt-2 text-sm text-text-secondary">
-            Top performers this week
-          </p>
-        </div>
-        <div className="mx-auto max-w-2xl overflow-hidden rounded-(--radius-card) border border-border-subtle card-glow">
-          <div className="grid grid-cols-[3rem_1fr_1fr_1fr] gap-4 border-b border-border-subtle bg-bg-card px-6 py-3 text-xs font-semibold uppercase tracking-wider text-text-muted">
-            <span>#</span>
-            <span>Player</span>
-            <span className="text-right">Wagered</span>
-            <span className="text-right">Profit</span>
-          </div>
-          {leaderboardData.map((entry) => (
-            <div
-              key={entry.rank}
-              className={`grid grid-cols-[3rem_1fr_1fr_1fr] gap-4 border-b border-border-subtle px-6 py-4 transition-colors hover:bg-bg-card/50 ${
-                entry.rank <= 3 ? "bg-gold-muted/30" : ""
-              }`}
-            >
-              <span
-                className={`font-bold ${
-                  entry.rank === 1
-                    ? "text-gold"
-                    : entry.rank <= 3
-                    ? "text-gold-dark"
-                    : "text-text-muted"
-                }`}
-              >
-                {entry.rank}
-              </span>
-              <span className="font-medium">{entry.user}</span>
-              <span className="text-right text-sm text-text-secondary">
-                {entry.wagered}
-              </span>
-              <span className="text-right text-sm font-medium text-success">
-                {entry.profit}
-              </span>
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-/* ------------------------------------------------------------------ */
 /*  Latest Clips                                                       */
 /* ------------------------------------------------------------------ */
 const placeholderClips = [
@@ -520,7 +459,6 @@ export default function HomePage() {
       <HeroSection />
       <FeaturedCampaigns />
       <FeaturedOffersSection />
-      <LeaderboardSection />
       <LatestClipsSection />
       <CommunitySection />
       <NewsSection />
