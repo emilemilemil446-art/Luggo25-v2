@@ -2,6 +2,8 @@ import Link from "next/link";
 import { TwitchStatus } from "@/components/TwitchStatus";
 import { FeaturedCampaigns } from "@/components/FeaturedCampaigns";
 import { FeaturedOffersSection } from "@/components/FeaturedOffersSection";
+
+export const dynamic = "force-dynamic";
 /* ------------------------------------------------------------------ */
 /*  Hero                                                               */
 /* ------------------------------------------------------------------ */
