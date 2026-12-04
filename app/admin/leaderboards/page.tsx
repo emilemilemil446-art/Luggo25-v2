@@ -1,113 +1,98 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 
 export const metadata: Metadata = {
   title: "Manage Leaderboards",
 };
 
-const leaderboardEntries = [
-  { rank: 1, user: "xGambler", wagered: "$1,245,890", profit: "+$89,230", joined: "Jan 2026" },
-  { rank: 2, user: "LuckyAce", wagered: "$987,340", profit: "+$67,120", joined: "Mar 2026" },
-  { rank: 3, user: "CryptoKing", wagered: "$856,210", profit: "+$45,890", joined: "Feb 2026" },
-  { rank: 4, user: "SlotMaster", wagered: "$723,450", profit: "+$34,560", joined: "Apr 2026" },
-  { rank: 5, user: "BigWinBob", wagered: "$654,320", profit: "+$28,900", joined: "May 2026" },
-  { rank: 6, user: "DiamondHands", wagered: "$543,210", profit: "+$21,340", joined: "Jun 2026" },
-  { rank: 7, user: "NightOwl", wagered: "$432,100", profit: "+$18,760", joined: "Jul 2026" },
-  { rank: 8, user: "RiskTaker", wagered: "$321,890", profit: "+$15,430", joined: "Aug 2026" },
-];
-
 export default function AdminLeaderboardsPage() {
   return (
     <div>
-      <div className="mb-10 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-        <div>
-          <h1 className="text-2xl font-bold sm:text-3xl">Leaderboard Management</h1>
-          <p className="mt-2 text-sm text-text-secondary">
-            Manage weekly and all-time leaderboards
-          </p>
-        </div>
-        <div className="flex gap-3">
-          <button className="rounded-[var(--radius-button)] border border-border-gold px-5 py-2.5 text-sm font-semibold text-gold transition-colors hover:bg-gold-muted">
-            Reset Weekly
-          </button>
-          <button className="gold-gradient rounded-[var(--radius-button)] px-5 py-2.5 text-sm font-bold text-bg-primary">
-            + Add Entry
-          </button>
-        </div>
+      <div className="mb-10">
+        <h1 className="text-2xl font-bold sm:text-3xl">
+          Leaderboard Management
+        </h1>
+        <p className="mt-2 text-sm text-text-secondary">
+          Configure the data sources for the public /leaderboards page
+        </p>
       </div>
 
-      {/* Period selector */}
-      <div className="mb-6 flex gap-3">
-        {["This Week", "Last Week", "This Month", "All Time"].map((period) => (
-          <button
-            key={period}
-            className={`rounded-[var(--radius-badge)] border px-4 py-2 text-sm font-medium transition-colors ${
-              period === "This Week"
-                ? "border-gold bg-gold-muted text-gold"
-                : "border-border-subtle text-text-secondary hover:border-border-gold hover:text-gold"
-            }`}
-          >
-            {period}
-          </button>
-        ))}
-      </div>
-
-      {/* Leaderboard table */}
-      <div className="overflow-hidden rounded-[var(--radius-card)] border border-border-subtle card-glow">
-        {/* Header */}
-        <div className="hidden grid-cols-[3rem_1fr_8rem_8rem_6rem_6rem] gap-4 border-b border-border-subtle bg-bg-card px-6 py-3 text-xs font-semibold uppercase tracking-wider text-text-muted sm:grid">
-          <span>#</span>
-          <span>Player</span>
-          <span className="text-right">Wagered</span>
-          <span className="text-right">Profit</span>
-          <span>Joined</span>
-          <span className="text-right">Actions</span>
-        </div>
-
-        {/* Rows */}
-        {leaderboardEntries.map((entry) => (
-          <div
-            key={entry.rank}
-            className={`flex flex-col gap-2 border-b border-border-subtle px-6 py-4 transition-colors hover:bg-bg-card/50 sm:grid sm:grid-cols-[3rem_1fr_8rem_8rem_6rem_6rem] sm:items-center sm:gap-4 ${
-              entry.rank <= 3 ? "bg-gold-muted/20" : ""
-            }`}
-          >
-            <span
-              className={`text-lg font-bold ${
-                entry.rank === 1
-                  ? "text-gold"
-                  : entry.rank <= 3
-                  ? "text-gold-dark"
-                  : "text-text-muted"
-              }`}
+      {/* Status card */}
+      <div className="rounded-[var(--radius-card)] border border-border-subtle bg-bg-card p-8 card-glow">
+        <div className="flex items-start gap-4">
+          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gold-muted">
+            <svg
+              className="h-5 w-5 text-gold"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+              strokeWidth={1.5}
             >
-              {entry.rank}
-            </span>
-            <span className="font-bold">{entry.user}</span>
-            <span className="text-right text-sm">{entry.wagered}</span>
-            <span className="text-right text-sm font-medium text-success">
-              {entry.profit}
-            </span>
-            <span className="text-sm text-text-muted">{entry.joined}</span>
-            <div className="flex justify-end gap-2">
-              <button className="rounded px-2 py-1 text-xs text-text-secondary transition-colors hover:text-gold">
-                Edit
-              </button>
-              <button className="rounded px-2 py-1 text-xs text-text-secondary transition-colors hover:text-error">
-                Remove
-              </button>
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                d="M12 9v3.75m9-.75a9 9 0 11-18 0 9 9 0 0118 0zm-9 3.75h.008v.008H12v-.008z"
+              />
+            </svg>
+          </div>
+          <div className="flex-1">
+            <h2 className="font-bold">Leaderboard integration pending</h2>
+            <p className="mt-2 text-sm leading-relaxed text-text-secondary">
+              Live wager leaderboards from Celsius and StakePrix are owned by
+              the backend track. Once the data pipeline is wired up, this page
+              will show sync status, data-source config and a manual override
+              for rankings. No fake data is populated by design.
+            </p>
+            <div className="mt-6 flex flex-col gap-2 sm:flex-row sm:gap-3">
+              <Link
+                href="/leaderboards"
+                className="inline-flex items-center justify-center rounded-[var(--radius-button)] border border-border-gold px-5 py-2.5 text-sm font-semibold text-gold transition-colors hover:bg-gold-muted"
+              >
+                View public page
+              </Link>
+              <Link
+                href="/admin"
+                className="inline-flex items-center justify-center rounded-[var(--radius-button)] border border-border-subtle px-5 py-2.5 text-sm font-semibold text-text-secondary transition-colors hover:border-border-gold hover:text-gold"
+              >
+                Back to dashboard
+              </Link>
             </div>
           </div>
-        ))}
+        </div>
       </div>
 
-      {/* Config note */}
-      <div className="mt-6 rounded-[var(--radius-card)] border border-border-subtle bg-bg-card p-6 card-glow">
-        <h3 className="text-sm font-bold">Automation</h3>
-        <p className="mt-2 text-xs text-text-muted">
-          Leaderboard data will be automatically synced from Supabase once the
-          tracking integration is configured. Manual entries above are for
-          initial setup and testing.
-        </p>
+      {/* Data sources */}
+      <div className="mt-8">
+        <h3 className="mb-4 text-sm font-semibold uppercase tracking-wider text-text-muted">
+          Planned data sources
+        </h3>
+        <div className="grid gap-4 sm:grid-cols-2">
+          {[
+            {
+              name: "Celsius Casino",
+              desc: "Monthly $2,000 wager race leaderboard",
+              status: "Pending",
+            },
+            {
+              name: "StakePrix",
+              desc: "Monthly wager race / prize pool",
+              status: "Pending",
+            },
+          ].map((src) => (
+            <div
+              key={src.name}
+              className="rounded-[var(--radius-card)] border border-border-subtle bg-bg-card p-5"
+            >
+              <div className="flex items-center justify-between">
+                <h4 className="font-bold">{src.name}</h4>
+                <span className="rounded-[var(--radius-badge)] border border-border-subtle bg-bg-secondary px-2.5 py-0.5 text-xs font-semibold text-text-muted">
+                  {src.status}
+                </span>
+              </div>
+              <p className="mt-2 text-sm text-text-secondary">{src.desc}</p>
+            </div>
+          ))}
+        </div>
       </div>
     </div>
   );
