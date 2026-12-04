@@ -1,13 +1,44 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import fs from "fs";
+import path from "path";
+import type { SlotGame } from "@/data/slots";
+
+export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "Slots",
   description:
-    "Slot database coming soon — RTP, volatility and max-win data managed through the LUGGO25 admin.",
+    "Hand-picked slot games with real RTP, volatility and max-win data from the LUGGO25 admin.",
+};
+
+interface SlotData {
+  slots: SlotGame[];
+}
+
+function readSlots(): SlotGame[] {
+  try {
+    const raw = fs.readFileSync(
+      path.join(process.cwd(), "data", "slots.json"),
+      "utf-8",
+    );
+    const parsed = JSON.parse(raw) as SlotData;
+    return parsed.slots.filter((s) => s.active);
+  } catch {
+    return [];
+  }
+}
+
+const volatilityLabel: Record<string, string> = {
+  low: "Low",
+  medium: "Medium",
+  high: "High",
 };
 
 export default function SlotsPage() {
+  const slots = readSlots();
+  const providers = Array.from(new Set(slots.map((s) => s.provider))).sort();
+
   return (
     <div className="mx-auto max-w-7xl px-4 py-12 lg:px-8 lg:py-20">
       {/* Page header */}
@@ -23,51 +54,96 @@ export default function SlotsPage() {
           Slot <span className="text-gold">Database</span>
         </h1>
         <p className="mt-4 max-w-2xl text-text-secondary">
-          A curated slot database with RTP, volatility and max-win data is on
-          the way — managed through the LUGGO25 admin so every entry is
+          Every slot reviewed with real data — RTP, volatility and max-win
           verified before it ships.
         </p>
       </div>
 
-      {/* Empty state */}
-      <div className="rounded-[var(--radius-card)] border border-border-subtle bg-bg-card p-10 text-center card-glow lg:p-16">
-        <div className="mx-auto mb-6 flex h-14 w-14 items-center justify-center rounded-full bg-gold-muted">
-          <svg
-            className="h-6 w-6 text-gold"
-            fill="none"
-            stroke="currentColor"
-            viewBox="0 0 24 24"
-            strokeWidth={1.5}
-          >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              d="M12 6v12m-3-2.818l.879.659c1.171.879 3.07.879 4.242 0 1.172-.879 1.172-2.303 0-3.182C13.536 12.219 12.768 12 12 12c-.725 0-1.45-.22-2.003-.659-1.106-.879-1.106-2.303 0-3.182s2.9-.879 4.006 0l.415.33M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
-            />
-          </svg>
+      {slots.length === 0 ? (
+        <div className="rounded-[var(--radius-card)] border border-border-subtle bg-bg-card p-10 text-center card-glow lg:p-16">
+          <h2 className="font-serif text-xl font-bold sm:text-2xl">
+            Slots coming soon
+          </h2>
+          <p className="mx-auto mt-3 max-w-md text-sm text-text-secondary">
+            Add slots via the admin to see them here.
+          </p>
         </div>
-        <h2 className="font-serif text-xl font-bold sm:text-2xl">
-          Slots coming soon
-        </h2>
-        <p className="mx-auto mt-3 max-w-md text-sm text-text-secondary">
-          The slot catalog is being built out in the admin. In the meantime,
-          check out the live casino offers and featured campaigns.
-        </p>
-        <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
-          <Link
-            href="/casino-offers"
-            className="inline-flex items-center justify-center rounded-[var(--radius-button)] bg-gradient-to-r from-gold-dark via-gold to-gold-dark px-6 py-3 text-sm font-bold uppercase tracking-wider text-bg-primary transition-transform hover:scale-[1.02] active:scale-[0.98]"
-          >
-            View Casino Offers
-          </Link>
-          <Link
-            href="/"
-            className="inline-flex items-center justify-center rounded-[var(--radius-button)] border border-border-gold px-6 py-3 text-sm font-semibold text-gold transition-all hover:bg-gold/10"
-          >
-            Back to Home
-          </Link>
-        </div>
-      </div>
+      ) : (
+        <>
+          {/* Provider filters — visual only, stateless on this pass */}
+          {providers.length > 0 && (
+            <div className="mb-8 flex flex-wrap gap-3">
+              <span className="rounded-[var(--radius-badge)] border border-gold bg-gold-muted px-4 py-2 text-sm font-medium text-gold">
+                All Providers
+              </span>
+              {providers.map((p) => (
+                <span
+                  key={p}
+                  className="rounded-[var(--radius-badge)] border border-border-subtle px-4 py-2 text-sm font-medium text-text-secondary"
+                >
+                  {p}
+                </span>
+              ))}
+            </div>
+          )}
+
+          {/* Slots grid */}
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {slots.map((slot) => (
+              <div
+                key={slot.id}
+                className="group rounded-[var(--radius-card)] border border-border-subtle bg-bg-card transition-all hover:border-border-gold card-glow hover:card-glow-hover overflow-hidden"
+              >
+                {/* Image */}
+                <div className="aspect-[4/3] bg-bg-secondary overflow-hidden">
+                  {slot.image_url ? (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img
+                      src={slot.image_url}
+                      alt={slot.name}
+                      className="h-full w-full object-cover transition-transform group-hover:scale-105"
+                    />
+                  ) : (
+                    <div className="flex h-full w-full items-center justify-center">
+                      <span className="text-3xl font-bold text-gold/40">
+                        {slot.name.charAt(0)}
+                      </span>
+                    </div>
+                  )}
+                </div>
+
+                <div className="p-4">
+                  <p className="text-xs font-medium text-gold">
+                    {slot.provider}
+                  </p>
+                  <h2 className="mt-1 font-bold leading-snug">{slot.name}</h2>
+
+                  <div className="mt-3 grid grid-cols-3 gap-2 border-t border-border-subtle pt-3">
+                    <div>
+                      <p className="text-xs text-text-muted">RTP</p>
+                      <p className="text-sm font-semibold">
+                        {slot.rtp.toFixed(2)}%
+                      </p>
+                    </div>
+                    <div>
+                      <p className="text-xs text-text-muted">Vol.</p>
+                      <p className="text-sm font-semibold">
+                        {volatilityLabel[slot.volatility] ?? slot.volatility}
+                      </p>
+                    </div>
+                    <div>
+                      <p className="text-xs text-text-muted">Max Win</p>
+                      <p className="text-sm font-semibold text-gold">
+                        {slot.max_win}
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </>
+      )}
     </div>
   );
 }
