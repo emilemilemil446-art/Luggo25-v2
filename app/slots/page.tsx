@@ -4,19 +4,8 @@ import Link from "next/link";
 export const metadata: Metadata = {
   title: "Slots",
   description:
-    "Discover the hottest slot games. Reviews, RTP data, volatility ratings, and big win potential.",
+    "Slot database coming soon — RTP, volatility and max-win data managed through the LUGGO25 admin.",
 };
-
-const slots = [
-  { id: 1, name: "Gates of Olympus", provider: "Pragmatic Play", rtp: "96.50%", volatility: "High", maxWin: "5,000x" },
-  { id: 2, name: "Sugar Rush", provider: "Pragmatic Play", rtp: "96.50%", volatility: "High", maxWin: "5,000x" },
-  { id: 3, name: "Sweet Bonanza", provider: "Pragmatic Play", rtp: "96.48%", volatility: "High", maxWin: "21,100x" },
-  { id: 4, name: "Fruit Party", provider: "Pragmatic Play", rtp: "96.47%", volatility: "High", maxWin: "5,000x" },
-  { id: 5, name: "Wanted Dead or a Wild", provider: "Hacksaw Gaming", rtp: "96.38%", volatility: "Extreme", maxWin: "12,500x" },
-  { id: 6, name: "Chaos Crew", provider: "Hacksaw Gaming", rtp: "96.40%", volatility: "Extreme", maxWin: "10,000x" },
-  { id: 7, name: "Book of Dead", provider: "Play'n GO", rtp: "96.21%", volatility: "High", maxWin: "5,000x" },
-  { id: 8, name: "Starlight Princess", provider: "Pragmatic Play", rtp: "96.50%", volatility: "High", maxWin: "5,000x" },
-];
 
 export default function SlotsPage() {
   return (
@@ -24,7 +13,9 @@ export default function SlotsPage() {
       {/* Page header */}
       <div className="mb-12">
         <div className="mb-4 flex items-center gap-2 text-sm text-text-muted">
-          <Link href="/" className="transition-colors hover:text-gold">Home</Link>
+          <Link href="/" className="transition-colors hover:text-gold">
+            Home
+          </Link>
           <span>/</span>
           <span className="text-text-primary">Slots</span>
         </div>
@@ -32,60 +23,50 @@ export default function SlotsPage() {
           Slot <span className="text-gold">Database</span>
         </h1>
         <p className="mt-4 max-w-2xl text-text-secondary">
-          Every slot reviewed with real data. RTP, volatility, max win, and
-          honest assessments.
+          A curated slot database with RTP, volatility and max-win data is on
+          the way — managed through the LUGGO25 admin so every entry is
+          verified before it ships.
         </p>
       </div>
 
-      {/* Provider filters */}
-      <div className="mb-8 flex flex-wrap gap-3">
-        {["All Providers", "Pragmatic Play", "Hacksaw Gaming", "Play'n GO", "Nolimit City", "Push Gaming"].map(
-          (filter) => (
-            <button
-              key={filter}
-              className={`rounded-[var(--radius-badge)] border px-4 py-2 text-sm font-medium transition-colors ${
-                filter === "All Providers"
-                  ? "border-gold bg-gold-muted text-gold"
-                  : "border-border-subtle text-text-secondary hover:border-border-gold hover:text-gold"
-              }`}
-            >
-              {filter}
-            </button>
-          )
-        )}
-      </div>
-
-      {/* Slots grid */}
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        {slots.map((slot) => (
-          <div
-            key={slot.id}
-            className="group rounded-[var(--radius-card)] border border-border-subtle bg-bg-card transition-all hover:border-border-gold card-glow hover:card-glow-hover"
+      {/* Empty state */}
+      <div className="rounded-[var(--radius-card)] border border-border-subtle bg-bg-card p-10 text-center card-glow lg:p-16">
+        <div className="mx-auto mb-6 flex h-14 w-14 items-center justify-center rounded-full bg-gold-muted">
+          <svg
+            className="h-6 w-6 text-gold"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+            strokeWidth={1.5}
           >
-            {/* Image placeholder */}
-            <div className="aspect-[4/3] bg-bg-secondary" />
-
-            <div className="p-4">
-              <p className="text-xs font-medium text-gold">{slot.provider}</p>
-              <h2 className="mt-1 font-bold">{slot.name}</h2>
-
-              <div className="mt-3 grid grid-cols-3 gap-2 border-t border-border-subtle pt-3">
-                <div>
-                  <p className="text-xs text-text-muted">RTP</p>
-                  <p className="text-sm font-semibold">{slot.rtp}</p>
-                </div>
-                <div>
-                  <p className="text-xs text-text-muted">Volatility</p>
-                  <p className="text-sm font-semibold">{slot.volatility}</p>
-                </div>
-                <div>
-                  <p className="text-xs text-text-muted">Max Win</p>
-                  <p className="text-sm font-semibold text-gold">{slot.maxWin}</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        ))}
+            <path
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              d="M12 6v12m-3-2.818l.879.659c1.171.879 3.07.879 4.242 0 1.172-.879 1.172-2.303 0-3.182C13.536 12.219 12.768 12 12 12c-.725 0-1.45-.22-2.003-.659-1.106-.879-1.106-2.303 0-3.182s2.9-.879 4.006 0l.415.33M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+            />
+          </svg>
+        </div>
+        <h2 className="font-serif text-xl font-bold sm:text-2xl">
+          Slots coming soon
+        </h2>
+        <p className="mx-auto mt-3 max-w-md text-sm text-text-secondary">
+          The slot catalog is being built out in the admin. In the meantime,
+          check out the live casino offers and featured campaigns.
+        </p>
+        <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
+          <Link
+            href="/casino-offers"
+            className="inline-flex items-center justify-center rounded-[var(--radius-button)] bg-gradient-to-r from-gold-dark via-gold to-gold-dark px-6 py-3 text-sm font-bold uppercase tracking-wider text-bg-primary transition-transform hover:scale-[1.02] active:scale-[0.98]"
+          >
+            View Casino Offers
+          </Link>
+          <Link
+            href="/"
+            className="inline-flex items-center justify-center rounded-[var(--radius-button)] border border-border-gold px-6 py-3 text-sm font-semibold text-gold transition-all hover:bg-gold/10"
+          >
+            Back to Home
+          </Link>
+        </div>
       </div>
     </div>
   );
