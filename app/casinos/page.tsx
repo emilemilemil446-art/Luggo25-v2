@@ -39,7 +39,7 @@ export default function CasinosPage() {
         {casinos.map((casino, i) => (
           <div
             key={casino.id}
-            className="group flex flex-col gap-6 rounded-(--radius-card) border border-border-subtle bg-bg-card p-6 transition-all hover:border-border-gold card-glow hover:card-glow-hover sm:flex-row sm:items-center"
+            className="group flex flex-col gap-6 rounded-[var(--radius-card)] border border-border-subtle bg-bg-card p-6 transition-all hover:border-border-gold card-glow hover:card-glow-hover sm:flex-row sm:items-center"
           >
             {/* Rank */}
             <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-bg-secondary">
@@ -66,7 +66,7 @@ export default function CasinosPage() {
                 <p className="text-2xl font-bold text-gold">{casino.rating}</p>
                 <p className="text-xs text-text-muted">Rating</p>
               </div>
-              <button className="rounded-(--radius-button) border border-border-gold px-6 py-2.5 text-sm font-semibold text-gold transition-all hover:bg-gold hover:text-bg-primary">
+              <button className="rounded-[var(--radius-button)] border border-border-gold px-6 py-2.5 text-sm font-semibold text-gold transition-all hover:bg-gold hover:text-bg-primary">
                 Full Review
               </button>
             </div>

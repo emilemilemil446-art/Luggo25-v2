@@ -26,10 +26,10 @@ export default function AdminLeaderboardsPage() {
           </p>
         </div>
         <div className="flex gap-3">
-          <button className="rounded-(--radius-button) border border-border-gold px-5 py-2.5 text-sm font-semibold text-gold transition-colors hover:bg-gold-muted">
+          <button className="rounded-[var(--radius-button)] border border-border-gold px-5 py-2.5 text-sm font-semibold text-gold transition-colors hover:bg-gold-muted">
             Reset Weekly
           </button>
-          <button className="gold-gradient rounded-(--radius-button) px-5 py-2.5 text-sm font-bold text-bg-primary">
+          <button className="gold-gradient rounded-[var(--radius-button)] px-5 py-2.5 text-sm font-bold text-bg-primary">
             + Add Entry
           </button>
         </div>
@@ -40,7 +40,7 @@ export default function AdminLeaderboardsPage() {
         {["This Week", "Last Week", "This Month", "All Time"].map((period) => (
           <button
             key={period}
-            className={`rounded-(--radius-badge) border px-4 py-2 text-sm font-medium transition-colors ${
+            className={`rounded-[var(--radius-badge)] border px-4 py-2 text-sm font-medium transition-colors ${
               period === "This Week"
                 ? "border-gold bg-gold-muted text-gold"
                 : "border-border-subtle text-text-secondary hover:border-border-gold hover:text-gold"
@@ -52,7 +52,7 @@ export default function AdminLeaderboardsPage() {
       </div>
 
       {/* Leaderboard table */}
-      <div className="overflow-hidden rounded-(--radius-card) border border-border-subtle card-glow">
+      <div className="overflow-hidden rounded-[var(--radius-card)] border border-border-subtle card-glow">
         {/* Header */}
         <div className="hidden grid-cols-[3rem_1fr_8rem_8rem_6rem_6rem] gap-4 border-b border-border-subtle bg-bg-card px-6 py-3 text-xs font-semibold uppercase tracking-wider text-text-muted sm:grid">
           <span>#</span>
@@ -101,7 +101,7 @@ export default function AdminLeaderboardsPage() {
       </div>
 
       {/* Config note */}
-      <div className="mt-6 rounded-(--radius-card) border border-border-subtle bg-bg-card p-6 card-glow">
+      <div className="mt-6 rounded-[var(--radius-card)] border border-border-subtle bg-bg-card p-6 card-glow">
         <h3 className="text-sm font-bold">Automation</h3>
         <p className="mt-2 text-xs text-text-muted">
           Leaderboard data will be automatically synced from Supabase once the

@@ -80,7 +80,7 @@ const placeholderOffers = [
 ];
 function FeaturedOffersSection() {
   return (
-    <section className="bg-bg-secondary py-(--spacing-section-mobile) lg:py-(--spacing-section)">
+    <section className="bg-bg-secondary py-[var(--spacing-section-mobile)] lg:py-[var(--spacing-section)]">
       <div className="mx-auto max-w-7xl px-4 lg:px-8">
         <div className="mb-10 flex items-end justify-between">
           <div>
@@ -102,7 +102,7 @@ function FeaturedOffersSection() {
           {placeholderOffers.map((offer) => (
             <div
               key={offer.id}
-              className="group rounded-(--radius-card) border border-border-subtle bg-bg-card p-6 transition-all duration-200 hover:border-border-gold card-glow hover:card-glow-hover"
+              className="group rounded-[var(--radius-card)] border border-border-subtle bg-bg-card p-6 transition-all duration-200 hover:border-border-gold card-glow hover:card-glow-hover"
             >
               {/* Casino logo placeholder */}
               <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-xl bg-bg-secondary">
@@ -111,7 +111,7 @@ function FeaturedOffersSection() {
                 </span>
               </div>
               {/* Tag */}
-              <span className="mb-3 inline-block rounded-(--radius-badge) bg-gold-muted px-2.5 py-0.5 text-xs font-semibold text-gold">
+              <span className="mb-3 inline-block rounded-[var(--radius-badge)] bg-gold-muted px-2.5 py-0.5 text-xs font-semibold text-gold">
                 {offer.tag}
               </span>
               <h3 className="text-lg font-bold">{offer.casino}</h3>
@@ -140,7 +140,7 @@ function FeaturedOffersSection() {
               </div>
               <Link
                 href="/casino-offers"
-                className="mt-6 block w-full rounded-(--radius-button) border border-border-gold py-2.5 text-center text-sm font-semibold text-gold transition-all group-hover:bg-gold group-hover:text-bg-primary"
+                className="mt-6 block w-full rounded-[var(--radius-button)] border border-border-gold py-2.5 text-center text-sm font-semibold text-gold transition-all group-hover:bg-gold group-hover:text-bg-primary"
               >
                 Claim Offer
               </Link>
@@ -169,7 +169,7 @@ const placeholderClips = [
 ];
 function LatestClipsSection() {
   return (
-    <section className="bg-bg-secondary py-(--spacing-section-mobile) lg:py-(--spacing-section)">
+    <section className="bg-bg-secondary py-[var(--spacing-section-mobile)] lg:py-[var(--spacing-section)]">
       <div className="mx-auto max-w-7xl px-4 lg:px-8">
         <div className="mb-10 flex items-end justify-between">
           <div>
@@ -191,7 +191,7 @@ function LatestClipsSection() {
           {placeholderClips.map((clip) => (
             <div
               key={clip.id}
-              className="group overflow-hidden rounded-(--radius-card) border border-border-subtle bg-bg-card transition-all hover:border-border-gold card-glow hover:card-glow-hover"
+              className="group overflow-hidden rounded-[var(--radius-card)] border border-border-subtle bg-bg-card transition-all hover:border-border-gold card-glow hover:card-glow-hover"
             >
               {/* Thumbnail placeholder */}
               <div className="relative aspect-video bg-bg-secondary">
@@ -230,11 +230,11 @@ function LatestClipsSection() {
 /* ------------------------------------------------------------------ */
 function CommunitySection() {
   return (
-    <section className="py-(--spacing-section-mobile) lg:py-(--spacing-section)">
+    <section className="py-[var(--spacing-section-mobile)] lg:py-[var(--spacing-section)]">
       <div className="mx-auto max-w-7xl px-4 lg:px-8">
         <div className="grid gap-8 lg:grid-cols-2">
           {/* Community card */}
-          <div className="rounded-(--radius-card) border border-border-subtle bg-bg-card p-8 card-glow lg:p-10">
+          <div className="rounded-[var(--radius-card)] border border-border-subtle bg-bg-card p-8 card-glow lg:p-10">
             <h2 className="font-serif text-2xl font-bold sm:text-3xl">
               Join the <span className="text-gold">Community</span>
             </h2>
@@ -261,13 +261,13 @@ function CommunitySection() {
             </div>
             <Link
               href="/community"
-              className="mt-8 inline-block rounded-(--radius-button) border border-border-gold px-6 py-3 text-sm font-semibold text-gold transition-all hover:bg-gold hover:text-bg-primary"
+              className="mt-8 inline-block rounded-[var(--radius-button)] border border-border-gold px-6 py-3 text-sm font-semibold text-gold transition-all hover:bg-gold hover:text-bg-primary"
             >
               Enter Community
             </Link>
           </div>
           {/* Recent activity feed */}
-          <div className="rounded-(--radius-card) border border-border-subtle bg-bg-card p-8 card-glow lg:p-10">
+          <div className="rounded-[var(--radius-card)] border border-border-subtle bg-bg-card p-8 card-glow lg:p-10">
             <h3 className="mb-6 text-lg font-bold">Recent Activity</h3>
             <div className="space-y-5">
               {[
@@ -358,7 +358,7 @@ const placeholderNews = [
 ];
 function NewsSection() {
   return (
-    <section className="bg-bg-secondary py-(--spacing-section-mobile) lg:py-(--spacing-section)">
+    <section className="bg-bg-secondary py-[var(--spacing-section-mobile)] lg:py-[var(--spacing-section)]">
       <div className="mx-auto max-w-7xl px-4 lg:px-8">
         <div className="mb-10 flex items-end justify-between">
           <div>
@@ -380,13 +380,13 @@ function NewsSection() {
           {placeholderNews.map((article) => (
             <article
               key={article.id}
-              className="group flex flex-col rounded-(--radius-card) border border-border-subtle bg-bg-card transition-all hover:border-border-gold card-glow hover:card-glow-hover"
+              className="group flex flex-col rounded-[var(--radius-card)] border border-border-subtle bg-bg-card transition-all hover:border-border-gold card-glow hover:card-glow-hover"
             >
               {/* Image placeholder */}
               <div className="aspect-[16/9] bg-bg-secondary" />
               <div className="flex flex-1 flex-col p-6">
                 <div className="mb-3 flex items-center gap-3">
-                  <span className="rounded-(--radius-badge) bg-gold-muted px-2.5 py-0.5 text-xs font-semibold text-gold">
+                  <span className="rounded-[var(--radius-badge)] bg-gold-muted px-2.5 py-0.5 text-xs font-semibold text-gold">
                     {article.category}
                   </span>
                   <span className="text-xs text-text-muted">
@@ -423,7 +423,7 @@ function NewsSection() {
 /* ------------------------------------------------------------------ */
 function CTASection() {
   return (
-    <section className="py-(--spacing-section-mobile) lg:py-(--spacing-section)">
+    <section className="py-[var(--spacing-section-mobile)] lg:py-[var(--spacing-section)]">
       <div className="mx-auto max-w-7xl px-4 lg:px-8">
         <div className="relative overflow-hidden rounded-2xl border border-border-gold bg-bg-card p-10 text-center lg:p-16">
           {/* Decorative gradient */}
@@ -439,7 +439,7 @@ function CTASection() {
             <div className="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row">
               <Link
                 href="/casino-offers"
-                className="gold-gradient rounded-(--radius-button) px-8 py-3.5 text-sm font-bold uppercase tracking-wider text-bg-primary transition-transform hover:scale-[1.02] active:scale-[0.98]"
+                className="gold-gradient rounded-[var(--radius-button)] px-8 py-3.5 text-sm font-bold uppercase tracking-wider text-bg-primary transition-transform hover:scale-[1.02] active:scale-[0.98]"
               >
                 Get Started
               </Link>

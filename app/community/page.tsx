@@ -51,7 +51,7 @@ export default function CommunityPage() {
             {categories.map((cat) => (
               <div
                 key={cat.name}
-                className="group flex items-center gap-4 rounded-(--radius-card) border border-border-subtle bg-bg-card p-5 transition-all hover:border-border-gold card-glow hover:card-glow-hover"
+                className="group flex items-center gap-4 rounded-[var(--radius-card)] border border-border-subtle bg-bg-card p-5 transition-all hover:border-border-gold card-glow hover:card-glow-hover"
               >
                 <span className="text-2xl">{cat.icon}</span>
                 <div className="flex-1">
@@ -74,7 +74,7 @@ export default function CommunityPage() {
         {/* Sidebar */}
         <div className="space-y-6">
           {/* Online users */}
-          <div className="rounded-(--radius-card) border border-border-subtle bg-bg-card p-6 card-glow">
+          <div className="rounded-[var(--radius-card)] border border-border-subtle bg-bg-card p-6 card-glow">
             <h3 className="mb-4 text-lg font-bold">Online Now</h3>
             <div className="flex items-center gap-3">
               <span className="h-2.5 w-2.5 rounded-full bg-success animate-pulse" />
@@ -85,7 +85,7 @@ export default function CommunityPage() {
           </div>
 
           {/* Recent threads */}
-          <div className="rounded-(--radius-card) border border-border-subtle bg-bg-card p-6 card-glow">
+          <div className="rounded-[var(--radius-card)] border border-border-subtle bg-bg-card p-6 card-glow">
             <h3 className="mb-4 text-lg font-bold">Recent Threads</h3>
             <div className="space-y-4">
               {recentThreads.map((thread) => (

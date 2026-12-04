@@ -26,7 +26,7 @@ export default function AdminDashboardPage() {
         {stats.map((stat) => (
           <div
             key={stat.label}
-            className="rounded-(--radius-card) border border-border-subtle bg-bg-card p-6 card-glow"
+            className="rounded-[var(--radius-card)] border border-border-subtle bg-bg-card p-6 card-glow"
           >
             <p className="text-sm text-text-muted">{stat.label}</p>
             <div className="mt-2 flex items-baseline gap-2">
@@ -57,7 +57,7 @@ export default function AdminDashboardPage() {
           ].map((action) => (
             <button
               key={action.label}
-              className="flex flex-col items-start rounded-(--radius-card) border border-border-subtle bg-bg-card p-5 text-left transition-all hover:border-border-gold card-glow hover:card-glow-hover"
+              className="flex flex-col items-start rounded-[var(--radius-card)] border border-border-subtle bg-bg-card p-5 text-left transition-all hover:border-border-gold card-glow hover:card-glow-hover"
             >
               <span className="text-sm font-bold">{action.label}</span>
               <span className="mt-1 text-xs text-text-muted">{action.desc}</span>
@@ -69,7 +69,7 @@ export default function AdminDashboardPage() {
       {/* Recent activity placeholder */}
       <div className="mt-10">
         <h2 className="mb-4 text-lg font-bold">Recent Activity</h2>
-        <div className="rounded-(--radius-card) border border-border-subtle bg-bg-card p-6 card-glow">
+        <div className="rounded-[var(--radius-card)] border border-border-subtle bg-bg-card p-6 card-glow">
           <p className="text-sm text-text-muted">
             Activity feed will be populated once the platform is live and
             connected to Supabase.

@@ -43,7 +43,7 @@ export default function SlotsPage() {
           (filter) => (
             <button
               key={filter}
-              className={`rounded-(--radius-badge) border px-4 py-2 text-sm font-medium transition-colors ${
+              className={`rounded-[var(--radius-badge)] border px-4 py-2 text-sm font-medium transition-colors ${
                 filter === "All Providers"
                   ? "border-gold bg-gold-muted text-gold"
                   : "border-border-subtle text-text-secondary hover:border-border-gold hover:text-gold"
@@ -60,7 +60,7 @@ export default function SlotsPage() {
         {slots.map((slot) => (
           <div
             key={slot.id}
-            className="group rounded-(--radius-card) border border-border-subtle bg-bg-card transition-all hover:border-border-gold card-glow hover:card-glow-hover"
+            className="group rounded-[var(--radius-card)] border border-border-subtle bg-bg-card transition-all hover:border-border-gold card-glow hover:card-glow-hover"
           >
             {/* Image placeholder */}
             <div className="aspect-[4/3] bg-bg-secondary" />

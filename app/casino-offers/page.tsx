@@ -41,7 +41,7 @@ export default function CasinoOffersPage() {
           (filter) => (
             <button
               key={filter}
-              className={`rounded-(--radius-badge) border px-4 py-2 text-sm font-medium transition-colors ${
+              className={`rounded-[var(--radius-badge)] border px-4 py-2 text-sm font-medium transition-colors ${
                 filter === "All"
                   ? "border-gold bg-gold-muted text-gold"
                   : "border-border-subtle text-text-secondary hover:border-border-gold hover:text-gold"
@@ -58,7 +58,7 @@ export default function CasinoOffersPage() {
         {offers.map((offer) => (
           <div
             key={offer.id}
-            className="group flex flex-col rounded-(--radius-card) border border-border-subtle bg-bg-card p-6 transition-all hover:border-border-gold card-glow hover:card-glow-hover"
+            className="group flex flex-col rounded-[var(--radius-card)] border border-border-subtle bg-bg-card p-6 transition-all hover:border-border-gold card-glow hover:card-glow-hover"
           >
             {/* Casino header */}
             <div className="mb-4 flex items-center justify-between">
@@ -67,7 +67,7 @@ export default function CasinoOffersPage() {
                   {offer.casino.charAt(0)}
                 </span>
               </div>
-              <span className="rounded-(--radius-badge) bg-gold-muted px-3 py-1 text-xs font-semibold text-gold">
+              <span className="rounded-[var(--radius-badge)] bg-gold-muted px-3 py-1 text-xs font-semibold text-gold">
                 {offer.tag}
               </span>
             </div>
@@ -92,7 +92,7 @@ export default function CasinoOffersPage() {
             </div>
 
             <div className="mt-auto pt-6">
-              <button className="w-full rounded-(--radius-button) border border-border-gold py-3 text-sm font-semibold text-gold transition-all group-hover:bg-gold group-hover:text-bg-primary">
+              <button className="w-full rounded-[var(--radius-button)] border border-border-gold py-3 text-sm font-semibold text-gold transition-all group-hover:bg-gold group-hover:text-bg-primary">
                 Claim Offer
               </button>
             </div>

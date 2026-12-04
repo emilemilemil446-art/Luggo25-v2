@@ -20,7 +20,7 @@ function StatusBadge({ status }: { status: string }) {
   };
 
   return (
-    <span className={`rounded-(--radius-badge) px-2.5 py-0.5 text-xs font-semibold ${styles[status] || ""}`}>
+    <span className={`rounded-[var(--radius-badge)] px-2.5 py-0.5 text-xs font-semibold ${styles[status] || ""}`}>
       {status}
     </span>
   );
@@ -36,13 +36,13 @@ export default function AdminCasinosPage() {
             Add, edit, and manage casino reviews and offers
           </p>
         </div>
-        <button className="gold-gradient shrink-0 rounded-(--radius-button) px-6 py-2.5 text-sm font-bold text-bg-primary">
+        <button className="gold-gradient shrink-0 rounded-[var(--radius-button)] px-6 py-2.5 text-sm font-bold text-bg-primary">
           + Add Casino
         </button>
       </div>
 
       {/* Table */}
-      <div className="overflow-hidden rounded-(--radius-card) border border-border-subtle card-glow">
+      <div className="overflow-hidden rounded-[var(--radius-card)] border border-border-subtle card-glow">
         {/* Header */}
         <div className="hidden grid-cols-[1fr_6rem_4rem_4rem_5rem_6rem] gap-4 border-b border-border-subtle bg-bg-card px-6 py-3 text-xs font-semibold uppercase tracking-wider text-text-muted sm:grid">
           <span>Casino</span>

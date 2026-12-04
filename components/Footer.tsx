@@ -157,10 +157,10 @@ export function Footer() {
               &copy; {new Date().getFullYear()} LUGGO25. All rights reserved.
             </p>
             <div className="flex items-center gap-4">
-              <span className="rounded-(--radius-badge) border border-border-subtle px-3 py-1 text-xs text-text-muted">
+              <span className="rounded-[var(--radius-badge)] border border-border-subtle px-3 py-1 text-xs text-text-muted">
                 18+
               </span>
-              <span className="rounded-(--radius-badge) border border-border-subtle px-3 py-1 text-xs text-text-muted">
+              <span className="rounded-[var(--radius-badge)] border border-border-subtle px-3 py-1 text-xs text-text-muted">
                 Play Responsibly
               </span>
             </div>

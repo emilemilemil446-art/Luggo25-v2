@@ -40,7 +40,7 @@ export default function ClipsPage() {
         {["Latest", "Most Viewed", "Biggest Wins", "Longest"].map((filter) => (
           <button
             key={filter}
-            className={`rounded-(--radius-badge) border px-4 py-2 text-sm font-medium transition-colors ${
+            className={`rounded-[var(--radius-badge)] border px-4 py-2 text-sm font-medium transition-colors ${
               filter === "Latest"
                 ? "border-gold bg-gold-muted text-gold"
                 : "border-border-subtle text-text-secondary hover:border-border-gold hover:text-gold"
@@ -56,7 +56,7 @@ export default function ClipsPage() {
         {clips.map((clip) => (
           <div
             key={clip.id}
-            className="group overflow-hidden rounded-(--radius-card) border border-border-subtle bg-bg-card transition-all hover:border-border-gold card-glow hover:card-glow-hover"
+            className="group overflow-hidden rounded-[var(--radius-card)] border border-border-subtle bg-bg-card transition-all hover:border-border-gold card-glow hover:card-glow-hover"
           >
             {/* Thumbnail placeholder */}
             <div className="relative aspect-video bg-bg-secondary">

@@ -83,7 +83,7 @@ export default function NewsPage() {
           (filter) => (
             <button
               key={filter}
-              className={`rounded-(--radius-badge) border px-4 py-2 text-sm font-medium transition-colors ${
+              className={`rounded-[var(--radius-badge)] border px-4 py-2 text-sm font-medium transition-colors ${
                 filter === "All"
                   ? "border-gold bg-gold-muted text-gold"
                   : "border-border-subtle text-text-secondary hover:border-border-gold hover:text-gold"
@@ -96,12 +96,12 @@ export default function NewsPage() {
       </div>
 
       {/* Featured article */}
-      <div className="mb-8 overflow-hidden rounded-(--radius-card) border border-border-subtle bg-bg-card transition-all hover:border-border-gold card-glow hover:card-glow-hover">
+      <div className="mb-8 overflow-hidden rounded-[var(--radius-card)] border border-border-subtle bg-bg-card transition-all hover:border-border-gold card-glow hover:card-glow-hover">
         <div className="grid lg:grid-cols-2">
           <div className="aspect-[16/9] bg-bg-secondary lg:aspect-auto" />
           <div className="flex flex-col justify-center p-8 lg:p-10">
             <div className="mb-3 flex items-center gap-3">
-              <span className="rounded-(--radius-badge) bg-gold-muted px-2.5 py-0.5 text-xs font-semibold text-gold">
+              <span className="rounded-[var(--radius-badge)] bg-gold-muted px-2.5 py-0.5 text-xs font-semibold text-gold">
                 {articles[0].category}
               </span>
               <span className="text-xs text-text-muted">{articles[0].date}</span>
@@ -126,12 +126,12 @@ export default function NewsPage() {
         {articles.slice(1).map((article) => (
           <article
             key={article.id}
-            className="group flex flex-col overflow-hidden rounded-(--radius-card) border border-border-subtle bg-bg-card transition-all hover:border-border-gold card-glow hover:card-glow-hover"
+            className="group flex flex-col overflow-hidden rounded-[var(--radius-card)] border border-border-subtle bg-bg-card transition-all hover:border-border-gold card-glow hover:card-glow-hover"
           >
             <div className="aspect-[16/9] bg-bg-secondary" />
             <div className="flex flex-1 flex-col p-6">
               <div className="mb-3 flex items-center gap-3">
-                <span className="rounded-(--radius-badge) bg-gold-muted px-2.5 py-0.5 text-xs font-semibold text-gold">
+                <span className="rounded-[var(--radius-badge)] bg-gold-muted px-2.5 py-0.5 text-xs font-semibold text-gold">
                   {article.category}
                 </span>
                 <span className="text-xs text-text-muted">{article.date}</span>

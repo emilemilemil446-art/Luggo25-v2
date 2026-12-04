@@ -32,7 +32,7 @@ export function FeaturedCampaigns() {
   if (campaigns.length === 0) return null;
 
   return (
-    <section className="bg-bg-secondary py-(--spacing-section-mobile) lg:py-(--spacing-section)">
+    <section className="bg-bg-secondary py-[var(--spacing-section-mobile)] lg:py-[var(--spacing-section)]">
       <div className="mx-auto max-w-7xl px-4 lg:px-8">
         {/* Section header */}
         <div className="mb-10">

@@ -43,7 +43,7 @@ export function Header() {
         <div className="hidden lg:flex items-center gap-3">
           <Link
             href="/login"
-            className="rounded-(--radius-button) border border-border-gold bg-gold-muted px-5 py-2 text-sm font-semibold text-gold transition-all hover:bg-gold hover:text-bg-primary"
+            className="rounded-[var(--radius-button)] border border-border-gold bg-gold-muted px-5 py-2 text-sm font-semibold text-gold transition-all hover:bg-gold hover:text-bg-primary"
           >
             Sign In
           </Link>
@@ -98,7 +98,7 @@ export function Header() {
           <Link
             href="/login"
             onClick={() => setMobileOpen(false)}
-            className="mt-4 rounded-(--radius-button) border border-border-gold bg-gold-muted px-8 py-3 text-lg font-semibold text-gold transition-all hover:bg-gold hover:text-bg-primary"
+            className="mt-4 rounded-[var(--radius-button)] border border-border-gold bg-gold-muted px-8 py-3 text-lg font-semibold text-gold transition-all hover:bg-gold hover:text-bg-primary"
           >
             Sign In
           </Link>
