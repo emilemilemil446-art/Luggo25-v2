@@ -1,0 +1,224 @@
+{
+  "slots": [
+    {
+      "id": "sweet-bonanza",
+      "name": "Sweet Bonanza",
+      "provider": "Pragmatic Play",
+      "category": "popular",
+      "rtp": 96.48,
+      "volatility": "high",
+      "max_win": "21100x",
+      "image_url": "/assets/slots/sweet-bonanza.png",
+      "active": true
+    },
+    {
+      "id": "gates-of-olympus",
+      "name": "Gates of Olympus",
+      "provider": "Pragmatic Play",
+      "category": "popular",
+      "rtp": 96.5,
+      "volatility": "high",
+      "max_win": "5000x",
+      "image_url": "/assets/slots/gates-of-olympus.png",
+      "active": true
+    },
+    {
+      "id": "sugar-rush",
+      "name": "Sugar Rush",
+      "provider": "Pragmatic Play",
+      "category": "popular",
+      "rtp": 96.5,
+      "volatility": "high",
+      "max_win": "5000x",
+      "image_url": "/assets/slots/sugar-rush.png",
+      "active": true
+    },
+    {
+      "id": "big-bass-bonanza",
+      "name": "Big Bass Bonanza",
+      "provider": "Pragmatic Play",
+      "category": "popular",
+      "rtp": 96.71,
+      "volatility": "high",
+      "max_win": "2100x",
+      "image_url": "/assets/slots/big-bass-bonanza.png",
+      "active": true
+    },
+    {
+      "id": "wanted-dead-or-a-wild",
+      "name": "Wanted Dead or a Wild",
+      "provider": "Hacksaw Gaming",
+      "category": "bonus_buy",
+      "rtp": 96.38,
+      "volatility": "high",
+      "max_win": "12500x",
+      "image_url": "/assets/slots/wanted-dead-or-a-wild.png",
+      "active": true
+    },
+    {
+      "id": "mental",
+      "name": "Mental",
+      "provider": "Nolimit City",
+      "category": "bonus_buy",
+      "rtp": 96.08,
+      "volatility": "high",
+      "max_win": "66666x",
+      "image_url": "/assets/slots/mental.png",
+      "active": true
+    },
+    {
+      "id": "fire-in-the-hole",
+      "name": "Fire in the Hole",
+      "provider": "Nolimit City",
+      "category": "bonus_buy",
+      "rtp": 96.06,
+      "volatility": "high",
+      "max_win": "60000x",
+      "image_url": "/assets/slots/fire-in-the-hole.png",
+      "active": true
+    },
+    {
+      "id": "sweet-bonanza-1000",
+      "name": "Sweet Bonanza 1000",
+      "provider": "Pragmatic Play",
+      "category": "new",
+      "rtp": 96.53,
+      "volatility": "high",
+      "max_win": "25000x",
+      "image_url": "/assets/slots/sweet-bonanza-1000.png",
+      "active": true
+    },
+    {
+      "id": "gates-of-olympus-1000",
+      "name": "Gates of Olympus 1000",
+      "provider": "Pragmatic Play",
+      "category": "new",
+      "rtp": 96.5,
+      "volatility": "high",
+      "max_win": "15000x",
+      "image_url": "/assets/slots/gates-of-olympus-1000.png",
+      "active": true
+    },
+    {
+      "id": "big-bass-splash",
+      "name": "Big Bass Splash",
+      "provider": "Pragmatic Play",
+      "category": "popular",
+      "rtp": 96.71,
+      "volatility": "high",
+      "max_win": "5000x",
+      "image_url": "/assets/slots/big-bass-splash.png",
+      "active": true
+    },
+    {
+      "id": "book-of-dead",
+      "name": "Book of Dead",
+      "provider": "Play'n GO",
+      "category": "popular",
+      "rtp": 96.21,
+      "volatility": "high",
+      "max_win": "5000x",
+      "image_url": "/assets/slots/book-of-dead.png",
+      "active": true
+    },
+    {
+      "id": "reactoonz-2",
+      "name": "Reactoonz 2",
+      "provider": "Play'n GO",
+      "category": "popular",
+      "rtp": 96.2,
+      "volatility": "high",
+      "max_win": "5083x",
+      "image_url": "/assets/slots/reactoonz-2.png",
+      "active": true
+    },
+    {
+      "id": "mega-moolah",
+      "name": "Mega Moolah",
+      "provider": "Microgaming",
+      "category": "jackpot",
+      "rtp": 88.12,
+      "volatility": "medium",
+      "max_win": "Progressive",
+      "image_url": "/assets/slots/mega-moolah.png",
+      "active": true
+    },
+    {
+      "id": "divine-fortune",
+      "name": "Divine Fortune",
+      "provider": "NetEnt",
+      "category": "jackpot",
+      "rtp": 96.59,
+      "volatility": "medium",
+      "max_win": "Progressive",
+      "image_url": "/assets/slots/divine-fortune.png",
+      "active": true
+    },
+    {
+      "id": "gonzos-quest-megaways",
+      "name": "Gonzo's Quest Megaways",
+      "provider": "Red Tiger",
+      "category": "megaways",
+      "rtp": 96.0,
+      "volatility": "high",
+      "max_win": "21000x",
+      "image_url": "/assets/slots/gonzos-quest-megaways.png",
+      "active": true
+    },
+    {
+      "id": "big-bass-bonanza-megaways",
+      "name": "Big Bass Bonanza Megaways",
+      "provider": "Pragmatic Play",
+      "category": "megaways",
+      "rtp": 96.5,
+      "volatility": "high",
+      "max_win": "5000x",
+      "image_url": "/assets/slots/big-bass-bonanza-megaways.png",
+      "active": true
+    },
+    {
+      "id": "san-quentin-xways",
+      "name": "San Quentin xWays",
+      "provider": "Nolimit City",
+      "category": "bonus_buy",
+      "rtp": 96.03,
+      "volatility": "high",
+      "max_win": "150000x",
+      "image_url": "/assets/slots/san-quentin-xways.png",
+      "active": true
+    },
+    {
+      "id": "tombstone-rip",
+      "name": "Tombstone RIP",
+      "provider": "Nolimit City",
+      "category": "bonus_buy",
+      "rtp": 96.08,
+      "volatility": "high",
+      "max_win": "300000x",
+      "image_url": "/assets/slots/tombstone-rip.png",
+      "active": true
+    },
+    {
+      "id": "starlight-princess",
+      "name": "Starlight Princess",
+      "provider": "Pragmatic Play",
+      "category": "popular",
+      "rtp": 96.5,
+      "volatility": "high",
+      "max_win": "5000x",
+      "image_url": "/assets/slots/starlight-princess.png",
+      "active": true
+    },
+    {
+      "id": "the-dog-house-megaways",
+      "name": "The Dog House Megaways",
+      "provider": "Pragmatic Play",
+      "category": "megaways",
+      "rtp": 96.55,
+      "volatility": "high",
+      "max_win": "12305x",
+      "image_url": "/assets/slots/the-dog-house-megaways.png",
+      "active": true
+    }
+  ]
+}

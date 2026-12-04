@@ -1,0 +1,115 @@
+{
+  "reviews": [
+    {
+      "casino_id": "stakeprix",
+      "rating": 4.5,
+      "pros": [
+        "0x wagering on welcome bonus",
+        "Monthly wager races with real prizes",
+        "Supports both crypto and fiat payments",
+        "Sportsbook included",
+        "Fast withdrawal processing"
+      ],
+      "cons": [
+        "Offshore license only",
+        "Limited live chat hours",
+        "Smaller game library compared to major casinos"
+      ],
+      "review_text": "StakePrix is a hybrid casino and sportsbook that stands out with its 0x wagering welcome bonus — a rare find in the industry. The platform supports both crypto and fiat deposits, making it accessible to a wide range of players. Monthly wager races add a competitive element that keeps the community engaged. The interface is clean and responsive, and withdrawals are processed quickly. The main drawback is the offshore license, which may concern some players, and the game library, while solid, is not as extensive as the biggest operators.",
+      "payment_methods": [
+        { "name": "Visa", "type": "fiat" },
+        { "name": "SEPA", "type": "fiat" },
+        { "name": "Trustly", "type": "fiat" },
+        { "name": "BTC", "type": "crypto" },
+        { "name": "ETH", "type": "crypto" },
+        { "name": "USDT", "type": "crypto" },
+        { "name": "LTC", "type": "crypto" }
+      ],
+      "withdrawal_speed": "0-24 hours for crypto, 1-3 business days for fiat",
+      "game_providers": ["Pragmatic Play", "Evolution", "Hacksaw Gaming", "Push Gaming", "Nolimit City"],
+      "updated_at": "2026-12-01T00:00:00Z"
+    },
+    {
+      "casino_id": "celsius-casino",
+      "rating": 4.4,
+      "pros": [
+        "550% welcome package across deposits",
+        "$2,000 monthly leaderboard",
+        "Instant cashout for crypto",
+        "Wide selection of provably fair games",
+        "Active community events"
+      ],
+      "cons": [
+        "Crypto only — no fiat options",
+        "High wagering on bonus funds",
+        "No sportsbook"
+      ],
+      "review_text": "Celsius Casino is a crypto-first platform with an aggressive 550% welcome package spread across multiple deposits. The $2,000 monthly leaderboard creates genuine competition among players and rewards consistent activity. Instant cashout is a major plus for crypto players who value speed. The game selection covers slots, live casino, and provably fair originals. The main limitation is the lack of fiat payment options, which restricts accessibility for traditional banking users.",
+      "payment_methods": [
+        { "name": "BTC", "type": "crypto" },
+        { "name": "ETH", "type": "crypto" },
+        { "name": "USDT", "type": "crypto" },
+        { "name": "LTC", "type": "crypto" }
+      ],
+      "withdrawal_speed": "Instant for crypto",
+      "game_providers": ["Pragmatic Play", "Evolution", "BGaming", "Hacksaw Gaming", "Play'n GO"],
+      "updated_at": "2026-12-01T00:00:00Z"
+    },
+    {
+      "casino_id": "minibet",
+      "rating": 4.2,
+      "pros": [
+        "200% welcome bonus with only 15x wagering",
+        "No sticky bonus — full withdrawal allowed",
+        "Instant cashout available",
+        "Both crypto and fiat supported",
+        "Clean, modern interface"
+      ],
+      "cons": [
+        "Relatively new platform",
+        "Smaller game library",
+        "No sportsbook"
+      ],
+      "review_text": "Minibet offers one of the most player-friendly welcome bonuses in the market: 200% up to EUR 500 with just 15x wagering and no sticky bonus mechanics. This means players can withdraw their full balance including bonus funds once wagering is met. The platform supports both crypto and fiat payments with instant cashout capability. The interface is modern and easy to navigate. Being a newer platform, the game library is still growing, but covers all major providers.",
+      "payment_methods": [
+        { "name": "Visa", "type": "fiat" },
+        { "name": "Mastercard", "type": "fiat" },
+        { "name": "SEPA", "type": "fiat" },
+        { "name": "BTC", "type": "crypto" },
+        { "name": "ETH", "type": "crypto" },
+        { "name": "USDT", "type": "crypto" }
+      ],
+      "withdrawal_speed": "Instant for crypto, 1-2 business days for fiat",
+      "game_providers": ["Pragmatic Play", "Evolution", "Hacksaw Gaming", "Nolimit City", "Relax Gaming"],
+      "updated_at": "2026-12-01T00:00:00Z"
+    },
+    {
+      "casino_id": "bangawin",
+      "rating": 4.0,
+      "pros": [
+        "125% up to EUR 1,250 with 300 free spins",
+        "Same-day payouts",
+        "No sticky bonus",
+        "Curacao licensed",
+        "Good mix of crypto and fiat"
+      ],
+      "cons": [
+        "Free spins limited to specific slots",
+        "No sportsbook",
+        "Customer support can be slow during peak hours"
+      ],
+      "review_text": "BangaWin delivers a solid welcome package of 125% up to EUR 1,250 paired with 300 free spins. The standout feature is same-day payouts with no sticky bonus restrictions — when you win, you can withdraw. The Curacao license provides a degree of regulatory oversight. Payment options cover both crypto and fiat with reasonable processing times. The free spins are restricted to specific slot titles, which may not appeal to everyone, and support response times can lag during busy periods.",
+      "payment_methods": [
+        { "name": "Visa", "type": "fiat" },
+        { "name": "Mastercard", "type": "fiat" },
+        { "name": "SEPA", "type": "fiat" },
+        { "name": "BTC", "type": "crypto" },
+        { "name": "ETH", "type": "crypto" },
+        { "name": "USDT", "type": "crypto" }
+      ],
+      "withdrawal_speed": "Same-day for verified accounts",
+      "game_providers": ["Pragmatic Play", "Evolution", "Play'n GO", "Red Tiger", "NetEnt"],
+      "updated_at": "2026-12-01T00:00:00Z"
+    }
+  ]
+}
