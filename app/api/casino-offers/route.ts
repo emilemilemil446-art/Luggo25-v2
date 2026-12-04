@@ -62,6 +62,7 @@ export async function POST(request: Request) {
       casino_id: body.casino_id,
       title: body.title,
       bonus_text: body.bonus_text || "",
+      tags: body.tags || ["welcome"],
       bonus_terms: body.bonus_terms || "",
       promo_code: body.promo_code || "",
       affiliate_url: body.affiliate_url || "",
