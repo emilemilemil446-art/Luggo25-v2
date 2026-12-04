@@ -1,0 +1,87 @@
+{
+  "casinos": [
+    {
+      "id": "stakeprix",
+      "name": "StakePrix",
+      "slug": "stakeprix",
+      "logo_url": "",
+      "description": "Crypto casino with exclusive Luggo25 offers and wager races.",
+      "website_url": "https://stakeprix.com/?ref=luggo25",
+      "category": "exclusive",
+      "score": 96,
+      "payment_methods": ["crypto"],
+      "has_sportsbook": false,
+      "license": "",
+      "active": true
+    },
+    {
+      "id": "celsius-casino",
+      "name": "Celsius Casino",
+      "slug": "celsius-casino",
+      "logo_url": "",
+      "description": "Crypto casino featuring regular wager races and leaderboard competitions.",
+      "website_url": "https://celsius.casino/?ref=luggo25",
+      "category": "crypto",
+      "score": 94,
+      "payment_methods": ["crypto"],
+      "has_sportsbook": false,
+      "license": "",
+      "active": true
+    },
+    {
+      "id": "minibet",
+      "name": "Minibet",
+      "slug": "minibet",
+      "logo_url": "",
+      "description": "New casino with generous welcome bonuses and low wagering requirements.",
+      "website_url": "https://minibet.com",
+      "category": "new",
+      "score": 90,
+      "payment_methods": ["fiat", "crypto"],
+      "has_sportsbook": false,
+      "license": "",
+      "active": true
+    }
+  ],
+  "offers": [
+    {
+      "id": "stakeprix-welcome",
+      "casino_id": "stakeprix",
+      "title": "StakePrix Welcome Bonus",
+      "bonus_text": "",
+      "bonus_terms": "",
+      "promo_code": "",
+      "affiliate_url": "https://stakeprix.com/?ref=luggo25",
+      "cta_text": "Join StakePrix",
+      "featured_on_home": true,
+      "sort_order": 1,
+      "active": true
+    },
+    {
+      "id": "celsius-welcome",
+      "casino_id": "celsius-casino",
+      "title": "Celsius Casino Bonus",
+      "bonus_text": "",
+      "bonus_terms": "",
+      "promo_code": "",
+      "affiliate_url": "https://celsius.casino/?ref=luggo25",
+      "cta_text": "Play on Celsius",
+      "featured_on_home": true,
+      "sort_order": 2,
+      "active": true
+    },
+    {
+      "id": "minibet-luggovip",
+      "casino_id": "minibet",
+      "title": "Minibet VIP Welcome",
+      "bonus_text": "200% up to \u20ac500",
+      "bonus_terms": "15x Wager",
+      "promo_code": "LUGGOVIP200X",
+      "affiliate_url": "https://minibet.com",
+      "cta_text": "Claim Bonus",
+      "featured_on_home": true,
+      "sort_order": 3,
+      "active": true
+    }
+  ]
+}
