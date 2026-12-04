@@ -1,26 +1,29 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import type { Casino, CasinoOffer } from "@/data/casinos";
+import type { Casino, CasinoOffer, CasinoCategory, OfferTag } from "@/data/casinos";
 import { OfferCard } from "@/components/OfferCard";
 
-type CategoryTab = "all" | "exclusive" | "crypto" | "fiat" | "new";
+type FilterId = "all" | CasinoCategory | OfferTag;
+type FilterScope = "casino" | "offer";
 
 interface Props {
   casinos: Casino[];
   offers: CasinoOffer[];
 }
 
-const TABS: { id: CategoryTab; label: string }[] = [
-  { id: "all", label: "All" },
-  { id: "exclusive", label: "Exclusive" },
-  { id: "crypto", label: "Crypto" },
-  { id: "fiat", label: "Fiat" },
-  { id: "new", label: "New" },
+const FILTERS: { id: FilterId; label: string; scope: FilterScope | "all" }[] = [
+  { id: "all", label: "All", scope: "all" },
+  { id: "exclusive", label: "Exclusive", scope: "casino" },
+  { id: "crypto", label: "Crypto", scope: "casino" },
+  { id: "fiat", label: "Fiat", scope: "casino" },
+  { id: "high_roller", label: "High Roller", scope: "offer" },
+  { id: "free_spins", label: "Free Spins", scope: "offer" },
+  { id: "no_deposit", label: "No Deposit", scope: "offer" },
 ];
 
 export function CasinoOffersGrid({ casinos, offers }: Props) {
-  const [tab, setTab] = useState<CategoryTab>("all");
+  const [filter, setFilter] = useState<FilterId>("all");
   const [query, setQuery] = useState("");
 
   const enriched = useMemo(() => {
@@ -46,8 +49,16 @@ export function CasinoOffersGrid({ casinos, offers }: Props) {
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
+    const activeFilter = FILTERS.find((f) => f.id === filter);
     return enriched
-      .filter(({ casino }) => (tab === "all" ? true : casino.category === tab))
+      .filter(({ offer, casino }) => {
+        if (!activeFilter || activeFilter.scope === "all") return true;
+        if (activeFilter.scope === "casino") {
+          return casino.category === filter;
+        }
+        // offer-tag scope
+        return (offer.tags ?? []).includes(filter as OfferTag);
+      })
       .filter(({ offer, casino }) =>
         q.length === 0
           ? true
@@ -56,34 +67,34 @@ export function CasinoOffersGrid({ casinos, offers }: Props) {
             offer.title.toLowerCase().includes(q)
       )
       .sort((a, b) => (b.casino.score ?? 0) - (a.casino.score ?? 0));
-  }, [enriched, tab, query]);
+  }, [enriched, filter, query]);
 
   return (
     <div>
-      <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+      <div className="mb-8 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
         <div
           role="tablist"
-          aria-label="Casino categories"
+          aria-label="Casino and offer filters"
           className="flex flex-wrap gap-2"
         >
-          {TABS.map((t) => (
+          {FILTERS.map((f) => (
             <button
-              key={t.id}
+              key={f.id}
               role="tab"
-              aria-selected={tab === t.id}
-              onClick={() => setTab(t.id)}
+              aria-selected={filter === f.id}
+              onClick={() => setFilter(f.id)}
               className={`rounded-[var(--radius-button)] border px-4 py-2 text-sm font-medium transition-all ${
-                tab === t.id
+                filter === f.id
                   ? "border-gold bg-gold text-bg-primary"
                   : "border-border-subtle bg-bg-card text-text-secondary hover:border-border-gold hover:text-gold"
               }`}
             >
-              {t.label}
+              {f.label}
             </button>
           ))}
         </div>
 
-        <div className="relative sm:w-72">
+        <div className="relative lg:w-72">
           <label htmlFor="casino-search" className="sr-only">
             Search casinos
           </label>
@@ -102,8 +113,8 @@ export function CasinoOffersGrid({ casinos, offers }: Props) {
         <div className="rounded-[var(--radius-card)] border border-border-subtle bg-bg-card p-12 text-center">
           <p className="text-text-secondary">
             {query
-              ? `No offers match "${query}" in this category.`
-              : "No offers in this category yet."}
+              ? `No offers match "${query}" in this filter.`
+              : "No offers in this filter yet."}
           </p>
         </div>
       ) : (
