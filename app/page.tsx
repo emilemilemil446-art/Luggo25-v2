@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { TwitchStatus } from "@/components/TwitchStatus";
+import { FeaturedCampaigns } from "@/components/FeaturedCampaigns";
 /* ------------------------------------------------------------------ */
 /*  Hero                                                               */
 /* ------------------------------------------------------------------ */
@@ -517,6 +518,7 @@ export default function HomePage() {
   return (
     <>
       <HeroSection />
+      <FeaturedCampaigns />
       <FeaturedOffersSection />
       <LeaderboardSection />
       <LatestClipsSection />
