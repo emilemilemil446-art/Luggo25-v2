@@ -4,13 +4,11 @@
 
 export type CasinoCategory = "exclusive" | "crypto" | "fiat";
 
-export type OfferTag = "welcome" | "free_spins" | "no_deposit" | "high_roller" | "cashback" | "reload";
-
 export type OfferTag =
-  | "high_roller"
+  | "welcome"
   | "free_spins"
   | "no_deposit"
-  | "welcome"
+  | "high_roller"
   | "cashback"
   | "reload"
   | "tournament";
@@ -43,7 +41,6 @@ export interface CasinoOffer {
   featured_on_home: boolean;
   sort_order: number;
   active: boolean;
-  tags?: OfferTag[];
 }
 
 export interface CasinoWithOffers extends Casino {
