@@ -2,7 +2,9 @@
 /*  Casino & Offer Types — shared (safe for client + server import)    */
 /* ------------------------------------------------------------------ */
 
-export type CasinoCategory = "exclusive" | "crypto" | "fiat" | "new";
+export type CasinoCategory = "exclusive" | "crypto" | "fiat";
+
+export type OfferTag = "welcome" | "free_spins" | "no_deposit" | "high_roller" | "cashback" | "reload";
 
 export interface Casino {
   id: string;
@@ -28,6 +30,7 @@ export interface CasinoOffer {
   promo_code: string;
   affiliate_url: string;
   cta_text: string;
+  tags: OfferTag[];
   featured_on_home: boolean;
   sort_order: number;
   active: boolean;
