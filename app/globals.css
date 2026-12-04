@@ -2,6 +2,14 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  --spacing-section: 80px;
+  --spacing-section-mobile: 48px;
+  --radius-card: 12px;
+  --radius-badge: 6px;
+  --radius-button: 8px;
+}
+
 body {
   background-color: #090A0C;
   color: #F5F1E9;
