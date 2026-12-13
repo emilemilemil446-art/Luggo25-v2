@@ -156,20 +156,6 @@
       "active": true
     },
     {
-      "id": "ritzo",
-      "name": "Ritzo",
-      "slug": "ritzo",
-      "logo_url": "",
-      "description": "",
-      "website_url": "",
-      "category": "fiat",
-      "score": 75,
-      "payment_methods": [],
-      "has_sportsbook": false,
-      "license": "Offshore",
-      "active": true
-    },
-    {
       "id": "soartibet",
       "name": "SoartiBet",
       "slug": "soartibet",
@@ -622,22 +608,6 @@
       "active": true,
       "tags": [
         "free_spins",
-        "welcome"
-      ]
-    },
-    {
-      "id": "ritzo-welcome",
-      "casino_id": "ritzo",
-      "title": "Welcome Bonus",
-      "bonus_text": "",
-      "bonus_terms": "",
-      "promo_code": "",
-      "affiliate_url": "",
-      "cta_text": "Claim Bonus",
-      "featured_on_home": false,
-      "sort_order": 9,
-      "active": true,
-      "tags": [
         "welcome"
       ]
     },
