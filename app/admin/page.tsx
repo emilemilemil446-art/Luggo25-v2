@@ -89,6 +89,14 @@ export default function AdminDashboardPage() {
       live: true,
     },
     {
+      icon: "📈",
+      label: "Affiliate Stats",
+      href: "/admin/affiliate-stats",
+      desc: "Consolidated clicks / signups / FTDs / revenue across every brand",
+      status: `${activeCasinos} brands`,
+      live: true,
+    },
+    {
       icon: "📊",
       label: "Leaderboards",
       href: "/admin/leaderboards",
