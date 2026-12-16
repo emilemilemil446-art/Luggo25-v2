@@ -8,6 +8,7 @@ const navLinks = [
   { href: "/casino-offers", label: "Casino Offers" },
   { href: "/casinos", label: "Casinos" },
   { href: "/slots", label: "Slots" },
+  { href: "/giveaway", label: "Giveaways" },
   { href: "/clips", label: "Clips" },
   { href: "/community", label: "Community" },
   { href: "/news", label: "News" },
