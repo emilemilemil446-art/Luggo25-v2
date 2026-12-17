@@ -221,14 +221,24 @@ export default function NewGiveawayPage() {
               </FieldGroup>
             </div>
 
-            <FieldGroup label="Prize Image URL">
-              <input
-                name="prize_image_url"
-                value={form.prize_image_url}
-                onChange={handleChange}
-                placeholder="https://..."
-                className="w-full rounded-lg border border-border-subtle bg-bg-secondary px-4 py-2.5 text-sm text-text-primary placeholder:text-text-dim focus:border-gold/50 focus:outline-none focus:ring-1 focus:ring-gold/30"
-              />
+            <FieldGroup label="Prize Image">
+              <div className="space-y-2">
+                <input
+                  type="file"
+                  accept="image/*"
+                  onChange={async (e) => {
+                    const file = e.target.files?.[0];
+                    if (!file) return;
+                    const fd = new FormData();
+                    fd.append("file", file);
+                    const res = await fetch("/api/admin/upload", { method: "POST", body: fd });
+                    const data = await res.json();
+                    if (data.url) setForm(f => ({ ...f, prize_image_url: data.url }));
+                  }}
+                  className="w-full rounded-lg border border-border-subtle bg-bg-secondary px-4 py-2.5 text-sm text-text-primary file:mr-4 file:rounded file:border-0 file:bg-gold/20 file:px-3 file:py-1 file:text-xs file:text-gold"
+                />
+                {form.prize_image_url && <img src={form.prize_image_url} alt="Preview" className="h-20 rounded-lg object-cover" />}
+              </div>
             </FieldGroup>
           </div>
         </section>
@@ -280,14 +290,24 @@ export default function NewGiveawayPage() {
             </FieldGroup>
 
             <div className="grid gap-5 sm:grid-cols-2">
-              <FieldGroup label="Sponsor Logo URL">
-                <input
-                  name="sponsor_logo_url"
-                  value={form.sponsor_logo_url}
-                  onChange={handleChange}
-                  placeholder="https://..."
-                  className="w-full rounded-lg border border-border-subtle bg-bg-secondary px-4 py-2.5 text-sm text-text-primary placeholder:text-text-dim focus:border-gold/50 focus:outline-none focus:ring-1 focus:ring-gold/30"
-                />
+              <FieldGroup label="Sponsor Logo">
+                <div className="space-y-2">
+                  <input
+                    type="file"
+                    accept="image/*"
+                    onChange={async (e) => {
+                      const file = e.target.files?.[0];
+                      if (!file) return;
+                      const fd = new FormData();
+                      fd.append("file", file);
+                      const res = await fetch("/api/admin/upload", { method: "POST", body: fd });
+                      const data = await res.json();
+                      if (data.url) setForm(f => ({ ...f, sponsor_logo_url: data.url }));
+                    }}
+                    className="w-full rounded-lg border border-border-subtle bg-bg-secondary px-4 py-2.5 text-sm text-text-primary file:mr-4 file:rounded file:border-0 file:bg-gold/20 file:px-3 file:py-1 file:text-xs file:text-gold"
+                  />
+                  {form.sponsor_logo_url && <img src={form.sponsor_logo_url} alt="Sponsor" className="h-12 rounded object-contain" />}
+                </div>
               </FieldGroup>
 
               <FieldGroup label="Sponsor Link">
