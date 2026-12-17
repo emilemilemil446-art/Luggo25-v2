@@ -95,3 +95,4 @@
 - Configurable limits per giveaway via entry_rules
 - Auditable draw: seed stored, reproducible selection
 - No deposit required for free entry
+
