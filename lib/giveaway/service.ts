@@ -565,7 +565,7 @@ export async function createGiveaway(
       ...giveawayData,
       status: giveawayData.status || "draft",
       max_entries_per_user: giveawayData.max_entries_per_user || 1,
-      created_by: adminId,
+      created_by: adminId && adminId.includes("-") && adminId.length > 30 ? adminId : null,
     })
     .select()
     .single();
@@ -694,6 +694,12 @@ export async function logAuditEvent(
   details: Record<string, unknown> = {}
 ): Promise<GiveawayAuditLog> {
   const supabase = db();
+
+  // Skip audit log if actor is not a valid UUID (setup mode)
+  const isValidUUID = actorId && actorId.includes("-") && actorId.length > 30;
+  if (!isValidUUID) {
+    return { id: "skip", giveaway_id: giveawayId, actor_id: actorId, action, details, created_at: new Date().toISOString() } as GiveawayAuditLog;
+  }
 
   const { data, error } = await supabase
     .from("giveaway_audit_log")
